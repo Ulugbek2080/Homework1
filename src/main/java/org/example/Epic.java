@@ -1,0 +1,29 @@
+package org.example;
+
+public class Epic extends Task{
+    protected String[] subtasks;
+
+    public Epic(int id, String[] subtasks) {
+        super(id);
+        this.subtasks = subtasks;
+    }
+
+    @Override
+    public int getId() {
+        return super.getId();
+    }
+
+    public String[] getSubtasks() {
+        return subtasks;
+    }
+
+    @Override
+    public boolean matches(String query) {
+        for (String subtask : subtasks) {
+            if (subtask.equals(query)) {
+                return true;
+            }
+        }
+        return false;
+    }
+}
